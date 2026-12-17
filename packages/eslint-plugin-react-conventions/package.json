@@ -1,0 +1,36 @@
+{
+  "name": "@script-augur/eslint-plugin-react-conventions",
+  "version": "0.0.0",
+  "description": "ESLint rules for Script-Augur's React and Tailwind conventions",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Script-Augur/packages.git",
+    "directory": "packages/eslint-plugin-react-conventions"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "public"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "files": [
+    "src/**/*.mjs",
+    "!src/**/*.test.mjs",
+    "!src/rule-tester.mjs"
+  ],
+  "scripts": {
+    "test": "node --test \"src/**/*.test.mjs\"",
+    "build": "node -e \"process.exit(0)\""
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  },
+  "devDependencies": {
+    "eslint": "^9.28.0",
+    "typescript-eslint": "^8.33.1"
+  }
+}
