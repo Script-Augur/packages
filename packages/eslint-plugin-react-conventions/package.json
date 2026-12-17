@@ -1,6 +1,6 @@
 {
   "name": "@script-augur/eslint-plugin-react-conventions",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "ESLint rules for Script-Augur's React and Tailwind conventions",
   "type": "module",
   "license": "MIT",
