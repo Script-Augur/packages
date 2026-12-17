@@ -23,7 +23,11 @@
   "scripts": {
     "build": "node -e \"process.exit(0)\""
   },
-  "dependencies": {},
+  "dependencies": {
+    "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
+    "@script-augur/eslint-plugin-react-conventions": "workspace:^",
+    "eslint-plugin-better-tailwindcss": "^4.12.0"
+  },
   "peerDependencies": {
     "@script-augur/eslint-plugin-module-ordering": "workspace:^",
     "@convex-dev/eslint-plugin": ">=1",

@@ -1,6 +1,9 @@
 // @ts-check
 
+import eslintCommentsPlugin from '@eslint-community/eslint-plugin-eslint-comments'
 import moduleOrderingPlugin from '@script-augur/eslint-plugin-module-ordering'
+import reactConventionsPlugin from '@script-augur/eslint-plugin-react-conventions'
+import tailwindPlugin from 'eslint-plugin-better-tailwindcss'
 
 /**
  * @param {{
@@ -9,6 +12,7 @@ import moduleOrderingPlugin from '@script-augur/eslint-plugin-module-ordering'
  *   reactPlugin?: import('eslint').ESLint.Plugin
  *   aliasPattern?: string
  *   ignores?: string[]
+ *   tailwind?: { entryPoint: string }
  * }} [options]
  * @returns {import('eslint').Linter.Config[]}
  */
@@ -18,6 +22,7 @@ export function createScriptAugurEslintConfig(options = {}) {
     convexConfigs = [],
     reactPlugin,
     aliasPattern = '~/**',
+    tailwind,
     ignores = [
       '.output/**',
       '.storybook/**',
@@ -88,6 +93,55 @@ export function createScriptAugurEslintConfig(options = {}) {
       ],
     },
   })
+
+  // Last, so presets passed in can't turn these off.
+  configs.push({
+    files: ['**/*.{js,jsx,ts,tsx}'],
+    plugins: {
+      'eslint-comments': eslintCommentsPlugin,
+      'react-conventions': reactConventionsPlugin,
+    },
+    rules: {
+      // An exception to a rule says why: `eslint-disable-next-line <rule> -- <reason>`.
+      'eslint-comments/require-description': [
+        'error',
+        {
+          ignore: [
+            'eslint',
+            'eslint-enable',
+            'eslint-env',
+            'exported',
+            'global',
+            'globals',
+          ],
+        },
+      ],
+      'react-conventions/max-state': 'error',
+      'react-conventions/no-inline-handler-logic': 'error',
+      'react-conventions/no-jsx-map': 'error',
+      'react-conventions/no-object-state': 'error',
+      'react-conventions/no-use-effect': 'error',
+      'react-conventions/prefer-switch-on': 'error',
+      'react-conventions/state-setter-name': 'error',
+    },
+  })
+
+  if (tailwind) {
+    configs.push({
+      files: ['**/*.{js,jsx,ts,tsx}'],
+      plugins: {
+        'better-tailwindcss': tailwindPlugin,
+      },
+      settings: {
+        'better-tailwindcss': { entryPoint: tailwind.entryPoint },
+      },
+      rules: {
+        'react-conventions/no-detached-class-names': 'error',
+        // Each custom class is a prompt to check whether Tailwind already covers it.
+        'better-tailwindcss/no-unknown-classes': 'warn',
+      },
+    })
+  }
 
   return configs
 }
