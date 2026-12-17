@@ -45,6 +45,15 @@ importers:
         specifier: ^8.33.1
         version: 8.67.0(eslint@9.39.5)(typescript@5.9.3)
 
+  packages/eslint-plugin-react-conventions:
+    devDependencies:
+      eslint:
+        specifier: ^9.28.0
+        version: 9.39.5
+      typescript-eslint:
+        specifier: ^8.33.1
+        version: 8.67.0(eslint@9.39.5)(typescript@5.9.3)
+
   packages/prettier-config:
     dependencies:
       prettier:
